@@ -6,75 +6,70 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
 <section class="hero" aria-labelledby="h-hero">
   <div class="top">
     <h1 id="h-hero">Frisket</h1>
-    <div class="say">
-      <p class="lede">Your design files, in your pocket.</p>
-      <p class="soon"><img src="assets/icon.svg" width="44" height="44" alt=""><span>Coming soon to the App Store</span></p>
-    </div>
+    <p class="soon"><img src="assets/icon.svg" width="88" height="88" alt=""><span>Coming soon to the App&nbsp;Store</span></p>
   </div>
   <div class="poster">
-    <div class="file"><p class="tab" aria-hidden="true">Etna Riso.ai</p><p class="hint">Cut out a letter</p><button type="button" id="back" hidden>Put back</button><p class="sr" id="said" aria-live="polite"></p></div>
+    <p class="tab" aria-hidden="true">Etna Riso.ai</p>
+    <button type="button" id="back" aria-label="Put the letters back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L4 10l5 5M4.500 10H14.500a5 5 0 0 1 0 10H11"/></svg></button>
     {{ETNA}}
   </div>
+  <p class="sr" id="said" aria-live="polite"></p>
 </section>
 
-<section class="kinds" aria-label="Five kinds of file">
-  <div class="row">
-    <button type="button" class="kind" aria-expanded="false" aria-label="PSD, Photoshop" data-word="PSD" style="--w:1.5838; --l:0.0138; --r:0.032; --fx:1; --px:.48; --y:62%"><picture><source type="image/avif" srcset="assets/img/kind-psd-1200.avif 1200w, assets/img/kind-psd.avif 1800w" sizes="400px"><img src="assets/img/kind-psd.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>P</i><i>S</i><i>D</i></b></span><span class="name" aria-hidden="true">Photoshop</span><span class="plus" aria-hidden="true"></span></button>
-    <button type="button" class="kind" aria-expanded="false" aria-label="AI, Illustrator" data-word="AI" style="--w:.9357; --l:-0.014; --r:0.0138; --fx:.42; --y:74%"><picture><source type="image/avif" srcset="assets/img/kind-ai-1200.avif 1200w, assets/img/kind-ai.avif 1800w" sizes="400px"><img src="assets/img/kind-ai.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>A</i><i>I</i></b></span><span class="name" aria-hidden="true">Illustrator</span><span class="plus" aria-hidden="true"></span></button>
-  </div>
-  <div class="row">
-    <button type="button" class="kind" aria-expanded="false" aria-label="INDD, InDesign" data-word="INDD" style="--w:2.2018; --l:0.0138; --r:0.032; --fx:.5; --y:60%"><picture><source type="image/avif" srcset="assets/img/kind-indd-1200.avif 1200w, assets/img/kind-indd.avif 1800w" sizes="400px"><img src="assets/img/kind-indd.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>I</i><i>N</i><i>D</i><i>D</i></b></span><span class="name" aria-hidden="true">InDesign</span><span class="plus" aria-hidden="true"></span></button>
-  </div>
-  <div class="row">
-    <button type="button" class="kind" aria-expanded="false" aria-label="EPS, Encapsulated PostScript" data-word="EPS" style="--w:1.5032; --l:0.0138; --r:0.0224; --fx:.4; --y:92%"><picture><source type="image/avif" srcset="assets/img/kind-eps-1200.avif 1200w, assets/img/kind-eps.avif 1800w" sizes="400px"><img src="assets/img/kind-eps.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>E</i><i>P</i><i>S</i></b></span><span class="name" aria-hidden="true">Encapsulated PostScript</span><span class="plus" aria-hidden="true"></span></button>
-    <button type="button" class="kind" aria-expanded="false" aria-label="PDF" data-word="PDF" style="--w:1.6381; --l:0.0138; --r:0.0171; --fx:.93; --px:.6; --y:100%"><picture><source type="image/avif" srcset="assets/img/kind-pdf-1200.avif 1200w, assets/img/kind-pdf.avif 1800w" sizes="400px"><img src="assets/img/kind-pdf.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>P</i><i>D</i><i>F</i></b></span><span class="name" aria-hidden="true">PDF</span><span class="plus" aria-hidden="true"></span></button>
-  </div>
+<section class="kinds" aria-labelledby="h-kinds">
+  <h2 class="sr" id="h-kinds">Opens Illustrator, Photoshop, InDesign, EPS and PDF files</h2>
+  {{KINDS}}
 </section>
 
 <section class="fold" aria-labelledby="h-fold">
+  <h2 class="sr" id="h-fold">On iPhone, iPhone Duo and iPad</h2>
   <div class="stick">
     <div class="table">
       <div class="dev phone"><picture>
         <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/phone-library-dark-520.avif 520w, assets/img/phone-library-dark-900.avif 900w" sizes="(max-width: 760px) 120px, 240px">
         <source media="(prefers-color-scheme: dark)" srcset="assets/img/phone-library-dark.webp">
         <source type="image/avif" srcset="assets/img/phone-library-light-520.avif 520w, assets/img/phone-library-light-900.avif 900w" sizes="(max-width: 760px) 120px, 240px">
-        <img src="assets/img/phone-library-light.webp" width="1320" height="2868" loading="lazy" decoding="async" alt="The Frisket library on iPhone: posters and mascots, each with its name and file type."></picture></div>
+        <img src="assets/img/phone-library-light.webp" width="1320" height="2868" loading="lazy" decoding="async" draggable="false" alt="The Frisket library on iPhone: posters and mascots, each with its name and file type."></picture></div>
       <div class="duo">
         <div class="half left"><picture>
           <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-open-dark-1000.avif 1000w, assets/img/duo-open-dark-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
           <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-open-dark.webp">
           <source type="image/avif" srcset="assets/img/duo-open-light-1000.avif 1000w, assets/img/duo-open-light-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
-          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" alt="The library on iPhone Duo, open: four files to a row."></picture></div>
+          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" draggable="false" alt="The library on iPhone Duo, open: four files to a row."></picture></div>
         <div class="half front"><picture>
           <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-closed-dark-700.avif 700w, assets/img/duo-closed-dark-1200.avif 1200w" sizes="(max-width: 760px) 46vw, 450px">
           <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-closed-dark.webp">
           <source type="image/avif" srcset="assets/img/duo-closed-light-700.avif 700w, assets/img/duo-closed-light-1200.avif 1200w" sizes="(max-width: 760px) 46vw, 450px">
-          <img src="assets/img/duo-closed-light.webp" width="1398" height="2034" loading="lazy" decoding="async" alt="The library on iPhone Duo, closed: two files to a row."></picture></div>
+          <img src="assets/img/duo-closed-light.webp" width="1398" height="2034" loading="lazy" decoding="async" draggable="false" alt="The library on iPhone Duo, closed: two files to a row."></picture></div>
         <div class="half right" aria-hidden="true"><picture>
           <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-open-dark-1000.avif 1000w, assets/img/duo-open-dark-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
           <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-open-dark.webp">
           <source type="image/avif" srcset="assets/img/duo-open-light-1000.avif 1000w, assets/img/duo-open-light-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
-          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" alt=""></picture></div>
+          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" draggable="false" alt=""></picture></div>
+        <button type="button" class="hinge" aria-label="iPhone Duo, unfolded" aria-pressed="false"></button>
       </div>
       <div class="dev pad"><picture>
         <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/ipad-library-dark-700.avif 700w, assets/img/ipad-library-dark-1200.avif 1200w" sizes="(max-width: 760px) 260px, 520px">
         <source media="(prefers-color-scheme: dark)" srcset="assets/img/ipad-library-dark.webp">
         <source type="image/avif" srcset="assets/img/ipad-library-light-700.avif 700w, assets/img/ipad-library-light-1200.avif 1200w" sizes="(max-width: 760px) 260px, 520px">
-        <img src="assets/img/ipad-library-light.webp" width="2064" height="2752" loading="lazy" decoding="async" alt="The library on iPad, eleven files laid out in rows."></picture></div>
+        <img src="assets/img/ipad-library-light.webp" width="2064" height="2752" loading="lazy" decoding="async" draggable="false" alt="The library on iPad, eleven files laid out in rows."></picture></div>
     </div>
-    <h2 id="h-fold">iPhone, iPhone Duo, iPad</h2>
   </div>
 </section>
 
-<section class="desk" aria-label="Present and Work">
+<section class="desk" aria-labelledby="h-desk">
+  <h2 class="sr" id="h-desk">Present an artboard, or work on the whole pasteboard</h2>
   <div class="stick">
-    <div class="switch" role="group" aria-label="View"><button type="button" data-to="present" aria-pressed="true" disabled>Present</button><button type="button" data-to="work" aria-pressed="false" disabled>Work</button></div>
-    <div class="world">
-      <div class="board"><span class="tag" aria-hidden="true">Artboard 1</span><div class="edge"></div>
-        <picture><source type="image/avif" srcset="assets/img/solar-720.avif 720w, assets/img/solar-1260.avif 1260w" sizes="(max-width: 760px) 92vw, 640px">
-        <img src="assets/img/solar.webp" width="1260" height="1980" loading="lazy" decoding="async" alt="Solar System, an orange poster of the planets on their orbits."></picture></div>
-      <svg class="loose" viewBox="300 350 2100 1400" aria-hidden="true"><path d="{{SOLAR:solar1}}"/><path d="{{SOLAR:solar2}}"/><path d="{{SOLAR:s}}"/><path d="{{SOLAR:blackhole}}"/></svg>
+    <div class="grey"></div>
+    <div class="canvas" tabindex="0" role="group" aria-label="The Solar System file. Arrow keys move around, plus and minus zoom, zero fits it.">
+      <div class="world">
+        {{LOOSE}}
+        <div class="board"><span class="name" aria-hidden="true">Artboard 1</span><div class="edge"></div>
+          <picture><source type="image/avif" srcset="assets/img/solar-720.avif 720w, assets/img/solar-1260.avif 1260w, assets/img/solar-1811.avif 1811w" sizes="(max-width: 760px) 92vw, 640px">
+          <img src="assets/img/solar.webp" width="1260" height="1980" loading="lazy" decoding="async" draggable="false" alt="Solar System, an orange poster of the planets on their orbits."></picture></div>
+      </div>
     </div>
+    <div class="modes" role="group" aria-label="View"><button type="button" data-to="present" aria-pressed="true">Present</button><button type="button" data-to="work" aria-pressed="false">Work</button></div>
     <div class="greys" role="group" aria-label="Canvas grey">
       <button type="button" data-grey="#323232" aria-label="Darkest" aria-pressed="false"></button><button type="button" data-grey="#535353" aria-label="Dark" aria-pressed="true"></button><button type="button" data-grey="#b8b8b8" aria-label="Light" aria-pressed="false"></button><button type="button" data-grey="#f0f0f0" aria-label="Lightest" aria-pressed="false"></button>
     </div>
@@ -82,49 +77,29 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
 </section>
 
 <section class="pick" aria-labelledby="h-pick">
-  <div class="tell">
-    <h2 id="h-pick">Take one piece</h2>
-    <div class="opts" role="radiogroup" aria-label="Format">
-      <label><input type="radio" name="f" value="svg" checked><span>SVG</span></label><label><input type="radio" name="f" value="pdf"><span>PDF</span></label><label><input type="radio" name="f" value="png"><span>PNG</span></label><label><input type="radio" name="f" value="jpeg"><span>JPEG</span></label><label><input type="radio" name="f" value="heic"><span>HEIC</span></label><label><input type="radio" name="f" value="tiff"><span>TIFF</span></label>
-    </div>
+  <h2 class="sr" id="h-pick">Export one piece</h2>
+  <div class="formats" role="radiogroup" aria-label="Export format">
+    <label><input type="radio" name="f" value="svg" checked><span>SVG</span></label>
+    <label><input type="radio" name="f" value="pdf"><span>PDF</span></label>
+    <label><input type="radio" name="f" value="png"><span>PNG</span></label>
+    <label><input type="radio" name="f" value="jpeg"><span>JPEG</span></label>
+    <label><input type="radio" name="f" value="heic"><span>HEIC</span></label>
+    <label><input type="radio" name="f" value="tiff"><span>TIFF</span></label>
   </div>
   <div class="bench">
-    <svg id="held" viewBox="0 0 700 640" role="img" aria-label="The piece you picked up, with a handle at each corner."><use href="#p3" transform="translate(350 320) scale(1.15) translate(-538.4 -291.6)" fill="#222"/></svg>
-    <canvas id="loupe" width="440" height="440" aria-hidden="true"></canvas>
+    <div id="thing"><canvas id="pix" aria-hidden="true"></canvas>
+      <svg id="held" viewBox="0 0 700 640" role="img" aria-label="The piece you picked up, with a handle at each corner."><use href="#p3" transform="translate(350 320) scale(1.15) translate(-538.4 -291.6)"/></svg></div>
+    <button type="button" id="loupe" aria-label="Loupe. Press to look closer, arrow keys to move it."><canvas width="440" height="440"></canvas></button>
   </div>
+  <p class="sr" id="now" aria-live="polite"></p>
 </section>
 
-<section class="own" aria-labelledby="h-own">
-  <h2 id="h-own">Frisket never uploads your files</h2>
-  <p><a href="privacy">Privacy Policy</a></p>
-</section>
-
-<section class="plan" aria-labelledby="h-plan">
-  <h2 id="h-plan">Free to start</h2>
-  <div class="meter">
-    <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="tally" aria-live="polite"><span>Five opens left.</span> <span>One comes back every hour.</span></p>
-    <div class="acts">
-      <button type="button" data-spend="1">Open an AI or PDF</button>
-      <button type="button" data-spend="2">Open a PSD, INDD or EPS</button>
-      <button type="button" data-spend="-1">Wait an hour</button>
-    </div>
+<section class="opens" aria-labelledby="h-opens">
+  <h2 class="sr" id="h-opens">Free to start</h2>
+  <div class="bank">
+    {{OPENS}}
   </div>
-  <div class="boxes">
-    <details name="plan"><summary>Unlimited</summary><div><p>Open as many as you like, monthly or yearly. It renews until you cancel.</p></div></details>
-    <details name="plan"><summary>Starred Opens</summary><div><p>Packs of extra opens. They stay on the device you bought them on.</p></div></details>
-  </div>
-  <p class="fine">Prices are in the app. <a href="terms#paying">Terms of Use</a></p>
-</section>
-
-<section class="end" aria-label="The leaf">
-  <svg class="leaf" viewBox="100 100 824 824" role="img" aria-label="Frisket’s leaf, cut out to show the Yosemite poster underneath.">
-    <defs><clipPath id="leafcut"><path d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/></clipPath></defs>
-    <g clip-path="url(#leafcut)"><image class="under-art" href="assets/img/yosemite.webp" x="212" y="212" width="600" height="600" preserveAspectRatio="xMidYMid slice"/></g>
-    <path class="off" d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/>
-    <path class="cut" d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/>
-    <path class="tip" d="M236 760h28v28h-28zM760 236h28v28h-28z"/>
-  </svg>
+  <p class="tally"><span class="n">5</span> <a href="terms#paying">free opens</a></p>
 </section>
 
 </main>
