@@ -6,7 +6,8 @@
 src files start with a front block of `key: value` lines (title, description), a line `---`,
 then the page body. In a body, {{CONTACT}} is the email address, {{SITE}} the site's address,
 {{MARK}} the leaf, {{ETNA}} the wood-type poster cut into pieces (src/art/etna.json) and
-{{SOLAR:name}} one of the loose pieces from the Solar System file (src/art/solar.json).
+{{LOOSE}} the loose pieces from the Solar System file (src/art/solar.json), {{KINDS}} the five file types
+cut out of the page (src/art/letters.json) and {{OPENS}} the five free opens.
 """
 import hashlib, html, json, pathlib, re
 
@@ -64,9 +65,51 @@ def etna():
             f'<defs>{"".join(defs)}</defs>{"".join(ground)}<g id="bits">{"".join(pieces)}</g>{knife}</svg>')
 
 
-def solar(name):
-    d = json.loads((ROOT / "src/art/solar.json").read_text())
-    return d[name.group(1)]
+# The five words cut out of the page, and the art lying under each.
+KINDS = [("ai", "Illustrator", "Yosemite"), ("psd", "Photoshop", "Oily, a drop of oil with a big grin"), ("indd", "InDesign", "Infinite, a rainbow loop in glitter"),
+         ("eps", "Encapsulated PostScript", "Carmel by the Sea"), ("pdf", "PDF", "Bixby Bridge")]
+# Inside each letter, the middle of its thickest stroke: where you go in. The rest have a straight stem.
+HEART = {"A": (415, -380), "N": (330, -357), "S": (207, -372)}
+
+
+def kinds():
+    """Each word is one path: a sheet of paper with the letters cut out of it."""
+    words, rows = json.loads((ROOT / "src/art/letters.json").read_text()), []
+    for key, kind, art in KINDS:
+        word = words[key]
+        hearts = [(g["b"][0] + HEART.get(g["c"], (134, -357))[0], HEART.get(g["c"], (134, -357))[1]) for g in word]
+        left = word[0]["b"][0]
+        wide = word[-1]["b"][0] + word[-1]["b"][2] - left
+        name = key.upper() if kind == "PDF" else f"{key.upper()}, {kind}"
+        rows.append(
+            f'<div class="kind" data-kind="{key}" data-w="{wide}" data-hearts="{" ".join(f"{x - left},{y}" for x, y in hearts)}" style="--w:{wide / 1000}">'
+            f'<div class="under"><picture><source type="image/avif" srcset="assets/img/kind-{key}-1000.avif 1000w, assets/img/kind-{key}.avif 1800w" sizes="(max-width: 760px) 500px, 960px">'
+            f'<img src="assets/img/kind-{key}.webp" width="1800" height="1012" loading="lazy" decoding="async" draggable="false" alt="{html.escape(art)}"></picture></div>'
+            f'<svg class="mat" viewBox="0 -714 {wide} 714" aria-hidden="true"><g><path fill-rule="evenodd" d="M-9000-6000H12000V6000H-9000Z{"".join(g["d"] for g in word)}" transform="translate({-left} 0)"/></g></svg>'
+            f'<button type="button" aria-expanded="false" aria-label="{name}"><svg class="shut" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>')
+    return "\n  ".join(rows)
+
+
+def loose():
+    """The art left on the pasteboard, each piece its own size and place. The poster's middle is the origin."""
+    d, out = json.loads((ROOT / "src/art/solar.json").read_text()), []
+    for key, name in (("solar1", "SOLAR"), ("solar2", "SOL AR"), ("s", "S"), ("blackhole", "BLACKHOLE")):
+        n = [float(v) for v in re.findall(r"-?\d*\.?\d+", d[key])]
+        x, y = min(n[::2]), min(n[1::2])
+        w, h = max(n[::2]) - x, max(n[1::2]) - y
+        out.append(f'<svg class="loose" tabindex="0" role="img" aria-label="{name}, loose on the pasteboard. Arrow keys move it." viewBox="{x:.1f} {y:.1f} {w:.1f} {h:.1f}" '
+                   f'style="left:{x - 1287.5:.1f}px;top:{y - 1038.5:.1f}px;width:{w:.1f}px;height:{h:.1f}px"><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="none"/><path d="{d[key]}"/></svg>')
+    return "\n        ".join(out)
+
+
+OPENS = [("eclipse", "Eclipse", 1100), ("arecibo", "Arecibo", 825), ("starship", "Starship", 710), ("gateway", "Gateway Arch", 711), ("bixby", "Bixby Bridge", 711)]
+
+
+def opens():
+    return "\n    ".join(
+        f'<div class="open" data-a="{w / 1100:.4f}"><button type="button" aria-expanded="false" aria-label="Open {name}"><span class="ink"></span>'
+        f'<picture><source type="image/avif" srcset="assets/img/open-{key}-640.avif {round(w * 640 / 1100)}w, assets/img/open-{key}.avif {w}w" sizes="(max-width: 760px) 200px, (max-width: 1700px) 27vw, 560px"><img src="assets/img/open-{key}.webp" width="{w}" height="1100" loading="lazy" decoding="async" draggable="false" alt="{name}"></picture>'
+        f'<i class="ring"></i></button></div>' for key, name, w in OPENS)
 
 
 def asset(path):
@@ -81,7 +124,6 @@ def page(name, meta, body):
     path = "" if home else name
     desc = html.escape(meta["description"])
     script = f'<script src="{asset("home.js")}" defer></script>\n' if home else ""
-    script = f'<script src="{asset("site.js")}" defer></script>\n' + script
     sheet = f'<link rel="stylesheet" href="{asset("home.css")}">\n' if home else ""
     # GitHub serves 404.html at any address, however deep, so its links need the site's root.
     base = '<base href="/frisket/">\n' if name == "404" else ""
@@ -138,7 +180,9 @@ def main():
         body = body.replace("{{CONTACT}}", CONTACT).replace("{{SITE}}", SITE).replace("{{MARK}}", MARK)
         if "{{ETNA}}" in body:
             body = body.replace("{{ETNA}}", etna())
-        body = re.sub(r"\{\{SOLAR:(\w+)\}\}", solar, body)
+        for slot, make in (("{{KINDS}}", kinds), ("{{LOOSE}}", loose), ("{{OPENS}}", opens)):
+            if slot in body:
+                body = body.replace(slot, make())
         (ROOT / src.name).write_text(page(src.stem, meta, body))
         print("built", src.name)
 
