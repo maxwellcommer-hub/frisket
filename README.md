@@ -36,9 +36,9 @@ addresses and 404 page as GitHub Pages.
 
 | File | What it does |
 |------|------|
-| `assets/site.css`, `assets/site.js` | Colors, type, bar, footer, the reading pages, and the boxes that open |
+| `assets/site.css` | Colors, type, bar, footer and the reading pages |
 | `assets/home.css`, `assets/home.js` | The overview only |
-| `src/art/etna.json` | The Etna Riso poster as shapes. Each letter is one path, so it can be cut out |
+| `src/art/etna.json` | The Etna Rise poster as shapes. Each letter is one path, so it can be cut out |
 | `src/art/solar.json` | The Solar System poster's pasteboard art |
 | `assets/img/` | App screens in light and dark, and the art inside the letters |
 | `assets/fonts/` | Noto Serif Display, cut down, for devices without New York. Licence in `OFL.txt` |
