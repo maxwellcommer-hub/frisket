@@ -59,10 +59,8 @@ def etna():
             f'<g class="tile{side}{on}" id="t-{t["id"]}"><rect class="film k-{t["g"]}" {box}/>'
             f'<rect class="ink k-{t["g"]}" clip-path="url(#k-{t["id"]})" {box}/>{"".join(holes)}</g>')
     pieces.sort(key=lambda g: ' up"' in g)  # the one already cut out lies on top
-    knife = ('<g id="knife" aria-hidden="true"><path d="M0 0L30-66L62-50Z" class="blade"/><path d="M26-64L68-44L80-66L36-88Z" class="collar"/>'
-             '<path d="M38-90L80-69L212-340Q219-362 199-372Q179-381 168-362Z" class="grip"/></g>')
-    return (f'<svg class="etna" viewBox="0 0 2000 1125" role="group" aria-label="The Etna wood-type poster. Arrow keys move between letters, Return cuts one out or puts it back.">'
-            f'<defs>{"".join(defs)}</defs>{"".join(ground)}<g id="bits">{"".join(pieces)}</g>{knife}</svg>')
+    return (f'<svg class="etna" viewBox="0 0 2000 1125" role="group" aria-label="The Etna wood-type poster. Arrow keys move between letters, Return lifts one out or puts it back.">'
+            f'<defs>{"".join(defs)}</defs>{"".join(ground)}<g id="bits">{"".join(pieces)}</g></svg>')
 
 
 # The five words cut out of the page, and the art lying under each.
