@@ -40,6 +40,7 @@ addresses and 404 page as GitHub Pages.
 | `assets/home.css`, `assets/home.js` | The overview only |
 | `src/art/etna.json` | The Etna Rise poster as shapes. Each letter is one path, so it can be cut out |
 | `src/art/solar.json` | The Solar System poster's pasteboard art |
+| `src/art/letters.json` | AI, PSD, INDD, EPS and PDF as shapes, drawn from the serif in `assets/fonts` |
 | `assets/img/` | App screens in light and dark, and the art inside the letters |
 | `assets/fonts/` | Noto Serif Display, cut down, for devices without New York. Licence in `OFL.txt` |
 | `assets/og.png` | The picture shown when the link is shared, 1200 x 630 |
