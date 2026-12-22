@@ -7,39 +7,32 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
   <div class="top">
     <h1 id="h-hero">Frisket</h1>
     <div class="say">
-      <p class="lede">Open the design file. Lift out the piece. Send it on.</p>
-      <p class="soon"><img src="assets/icon.svg" width="44" height="44" alt=""><span>Coming soon to the App Store<small>iPhone, iPhone Duo and iPad</small></span></p>
+      <p class="lede">Your design files, in your pocket.</p>
+      <p class="soon"><img src="assets/icon.svg" width="44" height="44" alt=""><span>Coming soon to the App Store</span></p>
     </div>
   </div>
-  <div class="poster"><p class="tab" aria-hidden="true">Etna Riso.ai</p>{{ETNA}}</div>
-  <div class="under">
-    <p class="hint">Cut out a letter. Put it anywhere.</p>
-    <button type="button" id="back" hidden>Put them back</button>
-    <p class="sr" id="said" aria-live="polite"></p>
+  <div class="poster">
+    <div class="file"><p class="tab" aria-hidden="true">Etna Riso.ai</p><p class="hint">Cut out a letter</p><button type="button" id="back" hidden>Put back</button><p class="sr" id="said" aria-live="polite"></p></div>
+    {{ETNA}}
   </div>
 </section>
 
-<section class="name" aria-label="The name">
-  <p>A frisket is the film an airbrush artist lays over the art and cuts with a knife. Only what’s cut away takes the ink.</p>
-</section>
-
-<section class="kinds" aria-labelledby="h-kinds">
-  <h2 id="h-kinds">Five kinds of file. One library.</h2>
-  <ul>
-    <li data-ink="ai"><span class="ext" data-t="AI">AI</span><p><strong>Illustrator</strong>Drawn from the file, sharp as far in as you go.</p></li>
-    <li data-ink="psd"><span class="ext" data-t="PSD">PSD</span><p><strong>Photoshop</strong>PSB too. Shows the composite saved in the file.</p></li>
-    <li data-ink="indd"><span class="ext" data-t="INDD">INDD</span><p><strong>InDesign</strong>Shows the page previews saved in the file.</p></li>
-    <li data-ink="eps"><span class="ext" data-t="EPS">EPS</span><p><strong>Encapsulated PostScript</strong>Shows the art, or the preview saved with it.</p></li>
-    <li data-ink="pdf"><span class="ext" data-t="PDF">PDF</span><p><strong>PDF</strong>Drawn from the file, page by page.</p></li>
-  </ul>
+<section class="kinds" aria-label="Five kinds of file">
+  <div class="row">
+    <button type="button" class="kind" aria-expanded="false" aria-label="PSD, Photoshop" data-word="PSD" style="--w:1.5838; --l:0.0138; --r:0.032; --fx:1; --px:.48; --y:62%"><picture><source type="image/avif" srcset="assets/img/kind-psd-1200.avif 1200w, assets/img/kind-psd.avif 1800w" sizes="400px"><img src="assets/img/kind-psd.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>P</i><i>S</i><i>D</i></b></span><span class="name" aria-hidden="true">Photoshop</span><span class="plus" aria-hidden="true"></span></button>
+    <button type="button" class="kind" aria-expanded="false" aria-label="AI, Illustrator" data-word="AI" style="--w:.9357; --l:-0.014; --r:0.0138; --fx:.42; --y:74%"><picture><source type="image/avif" srcset="assets/img/kind-ai-1200.avif 1200w, assets/img/kind-ai.avif 1800w" sizes="400px"><img src="assets/img/kind-ai.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>A</i><i>I</i></b></span><span class="name" aria-hidden="true">Illustrator</span><span class="plus" aria-hidden="true"></span></button>
+  </div>
+  <div class="row">
+    <button type="button" class="kind" aria-expanded="false" aria-label="INDD, InDesign" data-word="INDD" style="--w:2.2018; --l:0.0138; --r:0.032; --fx:.5; --y:60%"><picture><source type="image/avif" srcset="assets/img/kind-indd-1200.avif 1200w, assets/img/kind-indd.avif 1800w" sizes="400px"><img src="assets/img/kind-indd.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>I</i><i>N</i><i>D</i><i>D</i></b></span><span class="name" aria-hidden="true">InDesign</span><span class="plus" aria-hidden="true"></span></button>
+  </div>
+  <div class="row">
+    <button type="button" class="kind" aria-expanded="false" aria-label="EPS, Encapsulated PostScript" data-word="EPS" style="--w:1.5032; --l:0.0138; --r:0.0224; --fx:.4; --y:92%"><picture><source type="image/avif" srcset="assets/img/kind-eps-1200.avif 1200w, assets/img/kind-eps.avif 1800w" sizes="400px"><img src="assets/img/kind-eps.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>E</i><i>P</i><i>S</i></b></span><span class="name" aria-hidden="true">Encapsulated PostScript</span><span class="plus" aria-hidden="true"></span></button>
+    <button type="button" class="kind" aria-expanded="false" aria-label="PDF" data-word="PDF" style="--w:1.6381; --l:0.0138; --r:0.0171; --fx:.93; --px:.6; --y:100%"><picture><source type="image/avif" srcset="assets/img/kind-pdf-1200.avif 1200w, assets/img/kind-pdf.avif 1800w" sizes="400px"><img src="assets/img/kind-pdf.webp" width="1800" height="1012" loading="lazy" alt=""></picture><span class="film" aria-hidden="true"><b><i>P</i><i>D</i><i>F</i></b></span><span class="name" aria-hidden="true">PDF</span><span class="plus" aria-hidden="true"></span></button>
+  </div>
 </section>
 
 <section class="fold" aria-labelledby="h-fold">
   <div class="stick">
-    <div class="head">
-      <h2 id="h-fold">iPhone, iPhone Duo, iPad.</h2>
-      <p>Files you open stay in the app, ready without a connection.</p>
-    </div>
     <div class="table">
       <div class="dev phone"><picture>
         <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/phone-library-dark-520.avif 520w, assets/img/phone-library-dark-900.avif 900w" sizes="(max-width: 760px) 120px, 240px">
@@ -69,37 +62,31 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
         <source type="image/avif" srcset="assets/img/ipad-library-light-700.avif 700w, assets/img/ipad-library-light-1200.avif 1200w" sizes="(max-width: 760px) 260px, 520px">
         <img src="assets/img/ipad-library-light.webp" width="2064" height="2752" loading="lazy" decoding="async" alt="The library on iPad, eleven files laid out in rows."></picture></div>
     </div>
+    <h2 id="h-fold">iPhone, iPhone Duo, iPad</h2>
   </div>
 </section>
 
 <section class="desk" aria-label="Present and Work">
   <div class="stick">
+    <div class="switch" role="group" aria-label="View"><button type="button" data-to="present" aria-pressed="true" disabled>Present</button><button type="button" data-to="work" aria-pressed="false" disabled>Work</button></div>
     <div class="world">
       <div class="board"><span class="tag" aria-hidden="true">Artboard 1</span><div class="edge"></div>
         <picture><source type="image/avif" srcset="assets/img/solar-720.avif 720w, assets/img/solar-1260.avif 1260w" sizes="(max-width: 760px) 92vw, 640px">
         <img src="assets/img/solar.webp" width="1260" height="1980" loading="lazy" decoding="async" alt="Solar System, an orange poster of the planets on their orbits."></picture></div>
       <svg class="loose" viewBox="300 350 2100 1400" aria-hidden="true"><path d="{{SOLAR:solar1}}"/><path d="{{SOLAR:solar2}}"/><path d="{{SOLAR:s}}"/><path d="{{SOLAR:blackhole}}"/></svg>
     </div>
-    <div class="words present"><h2>Present</h2><p>One artboard at a time, on black. Swipe to the next one.</p></div>
-    <div class="words work"><h2>Work</h2><p>In Illustrator files, the art you left on the pasteboard is still there.</p></div>
     <div class="greys" role="group" aria-label="Canvas grey">
       <button type="button" data-grey="#323232" aria-label="Darkest" aria-pressed="false"></button><button type="button" data-grey="#535353" aria-label="Dark" aria-pressed="true"></button><button type="button" data-grey="#b8b8b8" aria-label="Light" aria-pressed="false"></button><button type="button" data-grey="#f0f0f0" aria-label="Lightest" aria-pressed="false"></button>
     </div>
-    <div class="switch" role="group" aria-label="View"><button type="button" data-to="present" aria-pressed="true">Present</button><button type="button" data-to="work" aria-pressed="false">Work</button></div>
   </div>
 </section>
 
 <section class="pick" aria-labelledby="h-pick">
   <div class="tell">
-    <h2 id="h-pick">Take one piece.</h2>
-    <p>In Illustrator files, press and hold a shape to pick it up. In any file, export a page or an area you draw.</p>
+    <h2 id="h-pick">Take one piece</h2>
     <div class="opts" role="radiogroup" aria-label="Format">
       <label><input type="radio" name="f" value="svg" checked><span>SVG</span></label><label><input type="radio" name="f" value="pdf"><span>PDF</span></label><label><input type="radio" name="f" value="png"><span>PNG</span></label><label><input type="radio" name="f" value="jpeg"><span>JPEG</span></label><label><input type="radio" name="f" value="heic"><span>HEIC</span></label><label><input type="radio" name="f" value="tiff"><span>TIFF</span></label>
     </div>
-    <div class="opts sizes" role="radiogroup" aria-label="Size">
-      <label><input type="radio" name="s" value="1"><span>1x</span></label><label><input type="radio" name="s" value="2" checked><span>2x</span></label><label><input type="radio" name="s" value="3"><span>3x</span></label><label><input type="radio" name="s" value="4"><span>4x</span></label>
-    </div>
-    <p class="fact" aria-live="polite">Paths, ready to edit.</p>
   </div>
   <div class="bench">
     <svg id="held" viewBox="0 0 700 640" role="img" aria-label="The piece you picked up, with a handle at each corner."><use href="#p3" transform="translate(350 320) scale(1.15) translate(-538.4 -291.6)" fill="#222"/></svg>
@@ -108,33 +95,29 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
 </section>
 
 <section class="own" aria-labelledby="h-own">
-  <h2 id="h-own">Frisket never uploads your files.</h2>
-  <div class="cols">
-    <p>No account. No server. No tracking. Your files leave the app when you export or share them, or in your device’s own backup.</p>
-    <p>This site sets no cookies and loads nothing from anywhere else. <a href="privacy">Privacy Policy</a></p>
-  </div>
+  <h2 id="h-own">Frisket never uploads your files</h2>
+  <p><a href="privacy">Privacy Policy</a></p>
 </section>
 
 <section class="plan" aria-labelledby="h-plan">
-  <h2 id="h-plan">Free to start.</h2>
+  <h2 id="h-plan">Free to start</h2>
   <div class="meter">
     <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="tally" aria-live="polite">Five opens left</p>
+    <p class="tally" aria-live="polite"><span>Five opens left.</span> <span>One comes back every hour.</span></p>
     <div class="acts">
       <button type="button" data-spend="1">Open an AI or PDF</button>
       <button type="button" data-spend="2">Open a PSD, INDD or EPS</button>
       <button type="button" data-spend="-1">Wait an hour</button>
     </div>
   </div>
-  <dl>
-    <div><dt>Free</dt><dd>Five opens, and one comes back every hour. PSD, INDD and EPS files use two. Opening the same file again within ten minutes is free.</dd></div>
-    <div><dt>Unlimited</dt><dd>Open any supported file as often as you like, and pick the app’s color. Monthly or yearly.</dd></div>
-    <div><dt>Starred Opens</dt><dd>A pack of extra opens for when the free ones run out. They stay on the device you bought them on.</dd></div>
-  </dl>
-  <p class="fine">Prices are shown in the app. Subscriptions renew until you cancel. <a href="terms#paying">Terms of Use</a></p>
+  <div class="boxes">
+    <details name="plan"><summary>Unlimited</summary><div><p>Open as many as you like, monthly or yearly. It renews until you cancel.</p></div></details>
+    <details name="plan"><summary>Starred Opens</summary><div><p>Packs of extra opens. They stay on the device you bought them on.</p></div></details>
+  </div>
+  <p class="fine">Prices are in the app. <a href="terms#paying">Terms of Use</a></p>
 </section>
 
-<section class="end" aria-labelledby="h-end">
+<section class="end" aria-label="The leaf">
   <svg class="leaf" viewBox="100 100 824 824" role="img" aria-label="Frisket’s leaf, cut out to show the Yosemite poster underneath.">
     <defs><clipPath id="leafcut"><path d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/></clipPath></defs>
     <g clip-path="url(#leafcut)"><image class="under-art" href="assets/img/yosemite.webp" x="212" y="212" width="600" height="600" preserveAspectRatio="xMidYMid slice"/></g>
@@ -142,10 +125,6 @@ description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone 
     <path class="cut" d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/>
     <path class="tip" d="M236 760h28v28h-28zM760 236h28v28h-28z"/>
   </svg>
-  <div class="bye">
-    <h2 id="h-end">Coming soon to the App Store.</h2>
-    <p>Questions? <a href="mailto:{{CONTACT}}">{{CONTACT}}</a></p>
-  </div>
 </section>
 
 </main>
