@@ -73,13 +73,13 @@
   const near = (el, f, m = "700px") => new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); f(); } }, { rootMargin: m }).observe(el);
 
   /* ── The poster ─────────────────────────────────────────────────────── */
-  const svg = $(".etna"), layer = $("#bits"), knife = $("#knife"), back = $("#back"), said = $("#said"), hero = $(".hero");
+  const svg = $(".etna"), layer = $("#bits"), back = $("#back"), said = $("#said"), hero = $(".hero");
   const INK = { k: "#000", o: "#f35925", w: "#fff" };
   const bits = $$(".bit").map(el => {
     const id = el.id.slice(2), path = document.getElementById(id), b = el.dataset.b.split(" ").map(Number);
     return { el, id, path, b, cx: b[0] + b[2] / 2, cy: b[1] + b[3] / 2, tile: el.dataset.t, k: el.dataset.k, name: el.getAttribute("aria-label"),
-      shade: $(".shade", el), lines: $$(".line", el), hole: $(`.hole[data-for="${id}"]`),
-      x: 0, y: 0, r: 0, l: 0, vx: 0, vy: 0, vr: 0, vl: 0, tx: 0, ty: 0, tr: 0, tl: 0, up: false, busy: false };
+      shade: $(".shade", el), hole: $(`.hole[data-for="${id}"]`),
+      x: 0, y: 0, r: 0, l: 0, vx: 0, vy: 0, vr: 0, vl: 0, tx: 0, ty: 0, tr: 0, tl: 0, up: false };
   });
   /* The gaps in a letter count as the letter: thin strokes are hard to hit. */
   bits.forEach(({ el, b }) => el.prepend(make("rect", { class: "hit", x: b[0] - 6, y: b[1] - 6, width: b[2] + 12, height: b[3] + 12 })));
@@ -138,32 +138,9 @@
   /* Where a piece goes when nobody is holding it: up and off the sheet a little, clear of the tile. */
   const aside = b => { const s = clamp(b.b[3] * .16, 26, 64); b.tx = b === amp ? -8 : (b.cx % 3 - 1) * 10; b.ty = b === amp ? -40 : -s; b.tr = b === amp ? -3 : (b.cx % 2 ? -4 : 4); };
 
-  const cut = (b, done) => {
-    if (b.busy) return;
-    b.busy = true; front(b);
-    /* The first outline is the outside of the letter: that's the one the blade follows. */
-    let len = b.outer;
-    if (!len) {
-      const p = make("path"); len = 0;
-      for (const d of b.path.getAttribute("d").split("Z").filter(Boolean)) { p.setAttribute("d", d + "Z"); const n = p.getTotalLength(); if (n > len) { len = n; b.edge = p.cloneNode(); } }
-      b.outer = len;
-    }
-    const start = b.edge.getPointAtLength(0);
-    if (still) { b.busy = false; ink(b, start); raise(b); done(); go(b); return; }
-    b.el.classList.add("cutting"); knife.classList.add("on");
-    const ms = clamp(len * .5, 380, 900), t0 = performance.now();
-    const run = now => {
-      if (b.stop) { b.stop = b.busy = false; end(); return; }
-      const t = clamp((now - t0) / ms), at = len * ease(t), p = b.edge.getPointAtLength(at);
-      b.lines.forEach(l => { l.style.strokeDasharray = `${at} 99999`; });
-      knife.setAttribute("transform", `translate(${p.x} ${p.y})`);
-      if (t < 1) return requestAnimationFrame(run);
-      b.busy = false; end(); ink(b, p); raise(b); done(); go(b);
-    };
-    const end = () => { b.el.classList.remove("cutting"); knife.classList.remove("on"); b.lines.forEach(l => { l.style.strokeDasharray = ""; }); };
-    requestAnimationFrame(run);
-  };
-  const toggle = b => { if (b.busy) return; demo = false; if (b.up) { front(b); settle(b); } else cut(b, () => { aside(b); said.textContent = `${b.name} cut out`; }); };
+  /* It pops: up fast, a little too far, and back. */
+  const pop = (b, done) => { front(b); ink(b, { x: b.cx, y: b.cy }); raise(b); if (!still) b.vl = 30; done(); go(b); };
+  const toggle = b => { demo = false; if (b.up) { front(b); settle(b); } else pop(b, () => { aside(b); said.textContent = `${b.name} lifted out`; }); };
 
   let grab = null, demo = true;
   const unit = () => 2000 / svg.getBoundingClientRect().width;
@@ -175,22 +152,17 @@
   };
   const follow = (b, dx, dy) => { const u = unit(); reach(b, grab.bx + dx * u, grab.by + dy * u); b.tr = clamp((b.tx - b.x) * .06, -14, 14) + (b.up ? -2 : 0); go(b); };
   hand(svg, {
-    eager: true, skip: e => { const b = byEl.get(e.target.closest(".bit")); return !b || b.busy; },
+    eager: true, skip: e => !byEl.get(e.target.closest(".bit")),
     start(e, g) {
       const b = byEl.get(g.target.closest(".bit")); demo = false;
-      const mine = grab = { b, g, bx: b.tx, by: b.ty, was: b.up, dx: 0, dy: 0 };
+      grab = { b, g, bx: b.tx, by: b.ty, was: b.up, dx: 0, dy: 0 };
       b.el.classList.add("held"); front(b);
       if (b.up) { held = b; go(b); return; }
-      cut(b, () => {
-        if (grab === mine) { held = b; grab.bx = 0; grab.by = -26; follow(b, mine.dx, mine.dy); return; }
-        /* Let go early: the cut finishes and the piece lands where the hand was. */
-        if (mine.g.far > 24) { const u = unit(); reach(b, mine.dx * u, mine.dy * u - 26); b.tr = -3; } else aside(b);
-      });
+      pop(b, () => { held = b; grab.bx = 0; grab.by = -26; follow(b, 0, 0); });
     },
     move(dx, dy) { grab.dx = dx; grab.dy = dy; if (held === grab.b) follow(held, dx, dy); },
     end(vx, vy, e, g) {
       const { b, was } = grab, lost = e.type === "pointercancel"; grab = null; b.el.classList.remove("held");
-      if (held !== b) { if (lost && b.busy) b.stop = true; return; }
       held = null;
       if (was && g.far < 6 && !g.touch && !lost) return settle(b);
       const u = unit(), fast = Math.hypot(vx, vy) > 260;
@@ -223,11 +195,8 @@
   });
   back.addEventListener("click", () => { bits.filter(b => b.up).forEach((b, i) => still ? settle(b) : setTimeout(settle, i * 45, b)); said.textContent = "All the letters are back"; if (document.activeElement === back) visit(here); });
 
-  /* The pointer is the knife, tip first. */
-  if (matchMedia("(hover: hover)").matches) {
-    const k = `<svg xmlns='${NS}' width='48' height='64' viewBox='-6 -266 200 272'><g transform='scale(.7)'><path d='M0 0L30-66L62-50Z' fill='#eee' stroke='#000' stroke-width='7'/><path d='M26-64L68-44L80-66L36-88Z' fill='#8b8b8b' stroke='#000' stroke-width='7'/><path d='M38-90L80-69L212-340Q219-362 199-372Q179-381 168-362Z' fill='#000' stroke='#fff' stroke-width='7'/></g></svg>`;
-    svg.style.setProperty("--knife", `url("data:image/svg+xml,${encodeURIComponent(k)}") 2 62, pointer`);
-  }
+  /* A loose letter gives a wiggle when the pointer comes over it. */
+  bits.forEach(b => b.el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse" && !e.buttons && !b.up && !still && !moving.has(b)) { b.vr = b.cx % 2 ? 110 : -110; go(b); } }));
 
   /* ── Five words, five windows ─────────────────────────────────────────
      The page is a sheet with letters cut out of it. Drag, and the art slides about underneath.
@@ -237,7 +206,7 @@
     const w = +el.dataset.w, hearts = el.dataset.hearts.split(" ").map(p => p.split(",").map(Number));
     return { el, i, w, hearts, under: $(".under", el), img: $("img", el), src: $("source", el), film: $(".mat", el), g: $(".mat g", el), btn: $("button", el), shut: $(".shut", el),
       o: new Spring(0, 88, 19, .0008), swell: new Spring(0, 260, 20, .002), tx: new Spring(hearts[0][0], 300, 34, .5), ty: new Spring(hearts[0][1], 300, 34, .5),
-      x: new Spring(0, 130, 17), y: new Spring(0, 130, 17), slide: new Spring(still ? 0 : i % 2 ? -1 : 1, 60, 12, .001), tall: false, open: false, seen: still, held: false };
+      x: new Spring(0, 130, 17), y: new Spring(0, 130, 17), way: i % 2 ? -1 : 1, slide: new Spring(still ? 0 : i % 2 ? -1 : 1, 240, 31, .0008), drift: new Spring(0, 240, 31, .0008), tall: false, open: false, held: false };
   });
   const after = (() => { const s = [...main.children]; return [...s.slice(s.indexOf(kindsBox) + 1), foot]; })();
   const ART = 1800 / 1012;
@@ -257,7 +226,7 @@
       if (!r.open && !r.held) { const [x, y] = homeKind(r); r.x.snap(x); r.y.snap(y); }
       drawKind(r);
     }
-    room();
+    room(); kindScroll(true);
   };
   const limits = (r, o = clamp(r.o.x)) => { const w = lerp(r.w0, r.w1, o), h = w / ART; return [Math.max(0, (w - lerp(r.ww, K.W, o)) / 2), Math.max(0, (h - lerp(r.f * .714, K.h1, o)) / 2)]; };
   const homeKind = r => { const [x, y] = limits(r, 0), l = LIE[r.el.dataset.kind]; return [x * l[1], y * l[2]]; };
@@ -265,7 +234,9 @@
     const o = r.o.x, q = clamp(o), u = r.f / 1000, cx = r.X + r.ww / 2, cy = r.Y - r.f * .357;
     /* The art gets there first, so there's never an edge of it in sight. */
     const g = out(clamp(q * 1.9)), w = r.w0 * (r.w1 / r.w0) ** g, h = w / ART, mx = lerp(cx, K.W / 2, g), my = lerp(cy, K.h1 / 2, g);
-    r.under.style.transform = `translate3d(${mx + r.x.x + r.slide.x * r.w0 * 1.15 - w / 2}px, ${my + r.y.x - h / 2}px, 0) scale(${w / 1800})`;
+    /* The scroll carries the art across too, as far as there is art to spare. */
+    const [lx, ly] = limits(r, 0), d = r.drift.x * (1 - g), dx = d * Math.max(0, lx - Math.abs(r.x.x)), dy = d * Math.max(0, ly - Math.abs(r.y.x)) * .8;
+    r.under.style.transform = `translate3d(${mx + r.x.x + dx + r.slide.x * r.w0 * 1.15 - w / 2}px, ${my + r.y.x + dy - h / 2}px, 0) scale(${w / 1800})`;
     if (q > .985) { r.film.style.visibility = "hidden"; } else {
       const s = Math.exp(Math.max(0, o) * r.deep + r.swell.x * .05), Tx = r.tx.x, Ty = r.ty.x;
       const px = lerp(r.X + Tx * u, K.W / 2, ease(clamp(q * 1.6))), py = lerp(r.Y + Ty * u, K.h1 / 2, ease(clamp(q * 1.6)));
@@ -285,13 +256,28 @@
   const kindStep = r => r.step ??= dt => {
     const [lx, ly] = limits(r);
     if (!r.held) { r.x.t = clamp(r.x.t, -lx, lx); r.y.t = clamp(r.y.t, -ly, ly); }
-    const on = steps(dt, r.o, r.swell, r.tx, r.ty, r.x, r.y, r.slide);
+    const on = steps(dt, r.o, r.swell, r.tx, r.ty, r.x, r.y, r.slide, r.drift);
     if (r.tall && !r.open && r.o.x <= .0008 && !r.o.v) { r.tall = false; r.el.classList.remove("tall"); r.el.style.height = r.h0 + "px"; r.o.snap(0); }
     drawKind(r); if (r.tall || r.o.v || !on) room();
     if (ride && ride.r === r) { const t = clamp(r.o.x); scrollTo(0, lerp(ride.from, ride.to, ease(t))); if (!on) ride = null; }
+    if (!on && moved) { moved = false; kindScroll(); }
     return on;
   };
   const wakeKind = r => wake(kindStep(r));
+  /* Where a row is on the screen is where its art is: in from one side, on across, and out the other, forwards or back. */
+  let moved = false;
+  const kindScroll = now => {
+    if (still) return;
+    for (const r of rows) {
+      if (r.open) continue;
+      const b = r.el.getBoundingClientRect(), y = (b.top + b.height / 2) / K.H, off = b.height / 2 / K.H;
+      if (!now && (y < -.6 || y > 1.6)) continue;
+      const come = part(y, .6, 1 + off), leave = part(y, .2, -off);
+      r.slide.t = r.way * (come - leave); r.drift.t = r.way * clamp(y * 2 - 1, -1, 1);
+      if (now) { r.slide.snap(r.slide.t); r.drift.snap(r.drift.t); drawKind(r); }
+      else if (r.slide.t !== r.slide.x || r.drift.t !== r.drift.x) wakeKind(r);
+    }
+  };
   const letterAt = (r, x) => { const u = r.f / 1000, ux = (x - r.X) / u; let best = 0; r.hearts.forEach((h, i) => { if (Math.abs(h[0] + 60 - ux) < Math.abs(r.hearts[best][0] + 60 - ux)) best = i; }); return r.hearts[best]; };
   const openKind = (r, open, x) => {
     if (r.open === open) return;
@@ -299,14 +285,14 @@
       rows.forEach(o => { if (o !== r) openKind(o, false); });
       const h = letterAt(r, x ?? r.X + r.ww / 2); if (r.o.x < .05) { r.tx.t = h[0]; r.ty.t = h[1]; if (r.swell.x < .05) { r.tx.snap(h[0]); r.ty.snap(h[1]); } }
       if (!r.tall) { r.tall = true; r.el.classList.add("tall"); r.el.style.height = K.h1 + "px"; }
-      r.src.sizes = "1800px"; r.slide.t = 0; r.slide.k = 420; r.slide.d = 40; r.x.t = r.y.t = 0; r.swell.t = 0;
+      r.src.sizes = "1800px"; r.slide.t = 0; r.x.t = r.y.t = 0; r.swell.t = 0;
       /* Where the row will be once everything above it has closed. */
       let top = 0; for (let e = r.el; e; e = e.offsetParent) top += e.offsetTop;
       rows.forEach(o => { if (o !== r && o.tall && o.i < r.i) top -= K.h1 - o.h0; });
       ride = { r, from: scrollY, to: Math.max(0, top - (K.H - K.h1) / 2) };
       r.o.k = 88; r.o.d = 19;
     } else { [r.x.t, r.y.t] = homeKind(r); if (ride && ride.r === r) ride = null; r.o.k = 120; r.o.d = 22; }
-    r.open = open; r.o.t = open ? 1 : 0; r.btn.setAttribute("aria-expanded", open);
+    moved = true; r.open = open; r.o.t = open ? 1 : 0; r.btn.setAttribute("aria-expanded", open);
     room(); wakeKind(r);
     if (still) { r.o.snap(+open); if (!open) { r.tall = false; r.el.classList.remove("tall"); r.el.style.height = r.h0 + "px"; } drawKind(r); room(); if (open && ride) scrollTo(0, ride.to); ride = null; }
   };
@@ -331,13 +317,11 @@
       const d = ARROWS[e.key]; if (!d) return;
       e.preventDefault(); const [lx, ly] = limits(r); r.x.t = clamp(r.x.t - d[0] * 60, -lx, lx); r.y.t = clamp(r.y.t - d[1] * 60, -ly, ly); wakeKind(r);
     });
-    /* The art is slid in under the sheet as the row comes up the page. */
-    near(r.el, () => { r.seen = true; r.slide.t = 0; wakeKind(r); }, "0px 0px -22% 0px");
   });
   near(kindsBox, () => kindsBox.classList.add("near"), "900px");
 
   /* ── The Duo, folded by hand or by the scroll ───────────────────────── */
-  const fold = $(".fold"), foldStick = $(".stick", fold), table = $(".table"), duo = $(".duo"), phone = $(".phone"), pad = $(".pad"), hinge = $(".hinge"), half = { l: $(".left", duo), f: $(".front") };
+  const fold = $(".fold"), foldStick = $(".stick", fold), table = $(".table"), duo = $(".duo"), phone = $(".phone"), pad = $(".pad"), hinge = $(".hinge"), half = { l: $(".left", duo), r: $(".right", duo), f: $(".front") };
   const wing = new Spring(still ? 1 : 0, 110, 17, .0006), line = new Spring(still ? 1 : 0, 120, 22, .0006);
   let G = {}, vh = 0, vw = 0, mine = null, seenDuo = false;
   const through = s => { const r = s.getBoundingClientRect(); return { p: clamp(-r.top / (r.height - vh || 1)), on: r.bottom > -vh * .5 && r.top < vh * 1.5 }; };
@@ -359,6 +343,8 @@
     const deg = 180 * clamp(open, 0, 1);
     half.f.style.transform = `translateZ(.5px) rotateY(${-deg}deg)`; half.l.style.transform = `translateZ(.5px) rotateY(${180 - deg}deg)`;
     half.f.style.visibility = a > .5 ? "hidden" : ""; half.l.style.visibility = a < .5 ? "hidden" : "";
+    /* Shut, the back half has the cover's corners and stays behind it. Open, it's square at the hinge. */
+    half.r.style.visibility = a < .004 ? "hidden" : ""; half.r.style.borderTopLeftRadius = half.r.style.borderBottomLeftRadius = 14 * G.big * (1 - part(a, .3, .5)) + "px";
     phone.style.transform = `translate3d(${G.phone[0] - (1 - l) * (G.W * .5 + 200)}px, ${G.phone[1]}px, 0)`;
     pad.style.transform = `translate3d(${G.pad[0] + (1 - l) * (G.W * .7 + 200)}px, ${G.pad[1]}px, 0)`;
   };
@@ -682,12 +668,14 @@
     const { W, H, gap } = B, slim = W < 560, w = wide ? Math.min(H * (slim ? .82 : .84) * wide.a + (slim ? 26 : H * .16), W - 4 * gap - 4 * (slim ? 26 : W * .07)) : 0;
     let x = 0; for (const c of caps) { const cw = !opened ? (slim ? 26 : W * .07) : !wide ? (W - 4 * gap) / 5 : c === wide ? w : (W - 4 * gap - w) / 4; c.l.t = x; c.r.t = x + cw; if (now) { c.l.snap(x); c.r.snap(x + cw); } x += cw + gap; }
   };
-  const measureOpens = () => { B = { W: bank.clientWidth, H: bank.clientHeight, gap: clamp(bank.clientWidth * .012, 8, 26) }; bank.style.setProperty("--r", (B.W - 4 * B.gap) / 10 + "px"); seat(true); wake(opensStep); };
+  const measureOpens = () => { B = { W: bank.clientWidth, H: bank.clientHeight, gap: clamp(bank.clientWidth * .012, 8, 26) }; B.R = (B.W - 4 * B.gap) / 10; seat(true); wake(opensStep); };
   const opensStep = dt => {
     let on = false;
     for (const c of caps) {
       if (steps(dt, c.l, c.r, c.art)) on = true;
       const l = c.l.x, r = Math.max(c.r.x, l + 4), { W, H } = B, mid = (l + r) / 2, pw = H * c.a, s = Math.min(B.W < 560 ? .82 : .84, (c.r.t - c.l.t - 22) / pw || .1);
+      /* Never rounder than half its width, so a narrow one keeps round ends. */
+      const q = Math.min(B.R, (r - l) / 2); c.el.style.borderRadius = `${q}px 0 0 ${q}px`; c.btn.style.borderRadius = `0 ${q}px ${q}px 0`;
       c.el.style.transform = `translate3d(${l}px, 0, 0)`; c.btn.style.transform = `translate3d(${r - l - W}px, 0, 0)`;
       const inside = mid - (r - W);
       if (c === wide || c.art.x > .01) c.s = c === wide ? s : c.s;
@@ -711,7 +699,7 @@
 
   /* ── The page ───────────────────────────────────────────────────────── */
   let queued = 0, size = "";
-  const frame = () => { queued = 0; if (still) return; foldScroll(); deskScroll(); };
+  const frame = () => { queued = 0; if (still) return; kindScroll(); foldScroll(); deskScroll(); };
   const queue = () => { if (!queued) queued = requestAnimationFrame(frame); };
   const measure = () => {
     vw = document.documentElement.clientWidth; const now = vw + "x" + innerHeight; if (now === size) return;
@@ -722,14 +710,14 @@
   };
   addEventListener("scroll", queue, { passive: true }); addEventListener("resize", measure);
 
-  /* ── Begin: the first cut is made for you ───────────────────────────── */
+  /* ── Begin: the first letter pops out for you ───────────────────────────── */
   if (still) { inked.add("amp"); Object.assign(amp, { x: -8, y: -40, r: -3, l: 1, tx: -8, ty: -40, tr: -3, tl: 1, up: true }); amp.hole.classList.add("on"); place(amp); count(); }
   else {
     amp.el.classList.remove("in", "up"); $("#t-amp").classList.remove("in"); amp.el.removeAttribute("transform"); amp.el.setAttribute("aria-pressed", "false");
     $("#k-amp circle").setAttribute("r", 0);
-    setTimeout(() => { if (demo && !amp.up) cut(amp, () => { aside(amp); }); }, 500);
+    setTimeout(() => { if (demo && !amp.up) pop(amp, () => { aside(amp); }); }, 500);
     /* Then the next letter along gives a twitch. */
-    const e = bits.find(b => b.tile === "e"); setTimeout(() => { if (demo && !e.up && !e.busy) { e.vr = 190; go(e); } }, 2600);
+    const e = bits.find(b => b.tile === "e"); setTimeout(() => { if (demo && !e.up) { e.vr = 190; go(e); } }, 2600);
   }
   document.documentElement.classList.add("ready");
   measure(); frame();

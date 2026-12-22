@@ -8,7 +8,7 @@
 .home :is(button, a, input) { -webkit-tap-highlight-color: transparent; }
 .home img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-/* ── Hero: cut a letter out of the poster ─────────────────────────────── */
+/* ── Hero: lift a letter out of the poster ─────────────────────────────── */
 .hero { overflow-x: clip; }
 .top { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(28px, 5vw, 96px); padding: clamp(8px, 2.2vw, 40px) var(--gut) clamp(46px, 3.6vw, 64px); }
 .hero h1 { font-size: min(22.5vw, 50svh); line-height: .8; margin-left: -.035em; text-box: trim-both cap alphabetic; }
@@ -30,7 +30,7 @@
 .hole.on, html:not(.js) .in .hole { display: inline; }
 .shade { fill: #000; opacity: 0; }
 .etna { touch-action: pan-y; }
-.bit { pointer-events: auto; cursor: var(--knife, pointer); touch-action: pan-y; outline: none; }
+.bit { pointer-events: auto; cursor: grab; touch-action: pan-y; outline: none; }
 .hit { fill: none; stroke: none; pointer-events: all; }
 .bit.up .hit { pointer-events: none; }
 .bit.up { cursor: grab; }
@@ -44,22 +44,13 @@
 .sel .grips { fill: #000; stroke: #fff; }
 .line { fill: none; stroke: #fff; stroke-width: 4; opacity: 0; pointer-events: none; stroke-linecap: butt; }
 .line.under { stroke: #000; stroke-width: 8; }
-.bit.cutting .line { opacity: 1; }
-@media (hover: hover) { .bit:hover:not(.up, .cutting) .line { opacity: 1; stroke-dasharray: 16 11; animation: march .9s linear infinite; } }
 .bit:focus-visible .line { opacity: 1; stroke-dasharray: 16 11; stroke-width: 6; }
 .bit:focus-visible .line.under { stroke-dasharray: none; stroke-width: 12; }
-@media (hover: hover) { .bit:hover:not(.up, .cutting) .line.under { stroke-dasharray: none; } }
-@keyframes march { to { stroke-dashoffset: -27; } }
 /* A white letter over the white page does too. */
 @media (prefers-color-scheme: light) { .bit.up .face.k-w { stroke: #000; stroke-width: 4; paint-order: stroke; } }
 /* On a black page a black letter keeps a cut edge. */
 @media (prefers-color-scheme: dark) { .bit.up .face.k-k { stroke: #fff; stroke-width: 5; paint-order: stroke; } }
-#knife { display: none; pointer-events: none; }
-#knife .blade { fill: #e9e9e9; stroke: #000; stroke-width: 3; stroke-linejoin: round; }
-#knife .collar { fill: #8b8b8b; stroke: #000; stroke-width: 3; stroke-linejoin: round; }
-#knife .grip { fill: #000; stroke: #fff; stroke-width: 3; stroke-linejoin: round; }
-#knife.on { display: inline; }
-/* Until the script takes over, nothing has been cut yet. */
+/* Until the script takes over, nothing has popped out yet. */
 @media (prefers-reduced-motion: no-preference) {
   .js:not(.ready) .bit.up { transform: none; } .js:not(.ready) .sel { display: none !important; }
   .js:not(.ready) .bit.up .shade, .js:not(.ready) .tile.in .ink { opacity: 0; }
@@ -209,10 +200,10 @@ html:not(.js) :is(#loupe, .formats) { display: none; } html:not(.js) .pick { gri
 /* ── Five opens ───────────────────────────────────────────────────────────
    Two sheets clip each one, one from each side, so it can widen without anything being laid out again. */
 .opens { padding: clamp(72px, 10vw, 220px) var(--gut) clamp(64px, 8vw, 170px); overflow-x: clip; }
-.bank { position: relative; height: clamp(300px, min(78svh, 46vw), 1100px); --r: 10vw; }
+.bank { position: relative; height: clamp(300px, min(78svh, 46vw), 1100px); }
 .js .open, .js .open button { position: absolute; inset: 0; border: 0; padding: 0; background: none; overflow: hidden; }
-.js .open { pointer-events: none; border-radius: var(--r) 0 0 var(--r); will-change: transform; }
-.js .open button { pointer-events: auto; border-radius: 0 var(--r) var(--r) 0; background: var(--spent); cursor: pointer; will-change: transform; touch-action: manipulation; }
+.js .open { pointer-events: none; will-change: transform; }
+.js .open button { pointer-events: auto; background: var(--spent); cursor: pointer; will-change: transform; touch-action: manipulation; }
 .opens { --spent: #dcdcdc; }
 .open .ink { position: absolute; inset: 0; background: var(--ink); will-change: transform; }
 .open picture { position: absolute; left: 0; top: 0; height: 100%; transform-origin: 50% 50%; }
@@ -232,5 +223,4 @@ html:not(.js) .bank { display: flex; gap: 2vw; height: auto; } html:not(.js) .op
 @media (prefers-reduced-motion: reduce) {
   .js .fold { height: auto; } .js .fold .stick { position: relative; }
   .js .desk { height: auto; } .js .desk .stick { position: relative; }
-  .bit:hover .line { animation: none !important; }
 }
