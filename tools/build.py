@@ -81,6 +81,7 @@ def page(name, meta, body):
     path = "" if home else name
     desc = html.escape(meta["description"])
     script = f'<script src="{asset("home.js")}" defer></script>\n' if home else ""
+    script = f'<script src="{asset("site.js")}" defer></script>\n' + script
     sheet = f'<link rel="stylesheet" href="{asset("home.css")}">\n' if home else ""
     # GitHub serves 404.html at any address, however deep, so its links need the site's root.
     base = '<base href="/frisket/">\n' if name == "404" else ""
