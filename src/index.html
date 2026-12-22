@@ -1,92 +1,151 @@
 title: Frisket
-description: Frisket opens Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone. Look through them, pick up a piece, and export it. No account, no server, no tracking.
+description: Open Illustrator, Photoshop, InDesign, EPS and PDF files on iPhone and iPad. Present them, lift out a piece and export it. No account, no server, no tracking.
 ---
 <main id="main">
-<section class="hero">
-  <div class="in">
-    <div class="copy">
-      <h1>Frisket</h1>
-      <p class="lede">Your design files on iPhone. Open the file, pick up a piece, send it on.</p>
-      <span class="store">Coming soon to the App Store</span>
-      <p class="note">Free to start. Five opens, and one more every hour.</p>
+
+<section class="hero" aria-labelledby="h-hero">
+  <div class="top">
+    <h1 id="h-hero">Frisket</h1>
+    <div class="say">
+      <p class="lede">Open the design file. Lift out the piece. Send it on.</p>
+      <p class="soon"><img src="assets/icon.svg" width="44" height="44" alt=""><span>Coming soon to the App Store<small>iPhone, iPhone Duo and iPad</small></span></p>
     </div>
-    <div class="art"><div class="phone"><img src="assets/shot-work.png" alt="Frisket showing an Illustrator file in Work: the artboards of a riso print laid out on the grey pasteboard, as in Illustrator." width="1320" height="2868"></div></div>
+  </div>
+  <div class="poster"><p class="tab" aria-hidden="true">Etna Riso.ai</p>{{ETNA}}</div>
+  <div class="under">
+    <p class="hint">Cut out a letter. Put it anywhere.</p>
+    <button type="button" id="back" hidden>Put them back</button>
+    <p class="sr" id="said" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="band" id="open">
-  <div class="in split">
-    <div class="text">
-      <h2>Opens the files designers actually send.</h2>
-      <p>Illustrator, Photoshop, InDesign, EPS and PDF. Illustrator files and PDFs are drawn from the file itself, sharp at any zoom. Photoshop files show their saved composite, and InDesign files the page previews saved inside them.</p>
-      <p>Open from Files, Mail, AirDrop or the share sheet. Each file is kept in your library, ready to open again offline.</p>
-      <ul class="formats" aria-label="Formats">
-        <li>AI</li><li>PSD</li><li>PSB</li><li>INDD</li><li>EPS</li><li>PDF</li>
-      </ul>
+<section class="name" aria-label="The name">
+  <p>A frisket is the film an airbrush artist lays over the art and cuts with a knife. Only what’s cut away takes the ink.</p>
+</section>
+
+<section class="kinds" aria-labelledby="h-kinds">
+  <h2 id="h-kinds">Five kinds of file. One library.</h2>
+  <ul>
+    <li data-ink="ai"><span class="ext" data-t="AI">AI</span><p><strong>Illustrator</strong>Drawn from the file, sharp as far in as you go.</p></li>
+    <li data-ink="psd"><span class="ext" data-t="PSD">PSD</span><p><strong>Photoshop</strong>PSB too. Shows the composite saved in the file.</p></li>
+    <li data-ink="indd"><span class="ext" data-t="INDD">INDD</span><p><strong>InDesign</strong>Shows the page previews saved in the file.</p></li>
+    <li data-ink="eps"><span class="ext" data-t="EPS">EPS</span><p><strong>Encapsulated PostScript</strong>Shows the art, or the preview saved with it.</p></li>
+    <li data-ink="pdf"><span class="ext" data-t="PDF">PDF</span><p><strong>PDF</strong>Drawn from the file, page by page.</p></li>
+  </ul>
+</section>
+
+<section class="fold" aria-labelledby="h-fold">
+  <div class="stick">
+    <div class="head">
+      <h2 id="h-fold">iPhone, iPhone Duo, iPad.</h2>
+      <p>Files you open stay in the app, ready without a connection.</p>
     </div>
-    <div class="figure"><div class="phone whole"><img src="assets/shot-library.png" alt="The Frisket library: files laid out as cards with their first artboard." width="1320" height="2868" loading="lazy"></div></div>
+    <div class="table">
+      <div class="dev phone"><picture>
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/phone-library-dark-520.avif 520w, assets/img/phone-library-dark-900.avif 900w" sizes="(max-width: 760px) 120px, 240px">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/img/phone-library-dark.webp">
+        <source type="image/avif" srcset="assets/img/phone-library-light-520.avif 520w, assets/img/phone-library-light-900.avif 900w" sizes="(max-width: 760px) 120px, 240px">
+        <img src="assets/img/phone-library-light.webp" width="1320" height="2868" loading="lazy" decoding="async" alt="The Frisket library on iPhone: posters and mascots, each with its name and file type."></picture></div>
+      <div class="duo">
+        <div class="half left"><picture>
+          <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-open-dark-1000.avif 1000w, assets/img/duo-open-dark-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-open-dark.webp">
+          <source type="image/avif" srcset="assets/img/duo-open-light-1000.avif 1000w, assets/img/duo-open-light-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
+          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" alt="The library on iPhone Duo, open: four files to a row."></picture></div>
+        <div class="half front"><picture>
+          <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-closed-dark-700.avif 700w, assets/img/duo-closed-dark-1200.avif 1200w" sizes="(max-width: 760px) 46vw, 450px">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-closed-dark.webp">
+          <source type="image/avif" srcset="assets/img/duo-closed-light-700.avif 700w, assets/img/duo-closed-light-1200.avif 1200w" sizes="(max-width: 760px) 46vw, 450px">
+          <img src="assets/img/duo-closed-light.webp" width="1398" height="2034" loading="lazy" decoding="async" alt="The library on iPhone Duo, closed: two files to a row."></picture></div>
+        <div class="half right" aria-hidden="true"><picture>
+          <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/duo-open-dark-1000.avif 1000w, assets/img/duo-open-dark-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
+          <source media="(prefers-color-scheme: dark)" srcset="assets/img/duo-open-dark.webp">
+          <source type="image/avif" srcset="assets/img/duo-open-light-1000.avif 1000w, assets/img/duo-open-light-1900.avif 1900w" sizes="(max-width: 760px) 92vw, 900px">
+          <img src="assets/img/duo-open-light.webp" width="2853" height="2007" loading="lazy" decoding="async" alt=""></picture></div>
+      </div>
+      <div class="dev pad"><picture>
+        <source media="(prefers-color-scheme: dark)" type="image/avif" srcset="assets/img/ipad-library-dark-700.avif 700w, assets/img/ipad-library-dark-1200.avif 1200w" sizes="(max-width: 760px) 260px, 520px">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/img/ipad-library-dark.webp">
+        <source type="image/avif" srcset="assets/img/ipad-library-light-700.avif 700w, assets/img/ipad-library-light-1200.avif 1200w" sizes="(max-width: 760px) 260px, 520px">
+        <img src="assets/img/ipad-library-light.webp" width="2064" height="2752" loading="lazy" decoding="async" alt="The library on iPad, eleven files laid out in rows."></picture></div>
+    </div>
   </div>
 </section>
 
-<section class="band" id="present">
-  <div class="in split flip">
-    <div class="text">
-      <h2>Present, or get to work.</h2>
-      <p><strong>Present</strong> shows one artboard at a time on black, the way Illustrator's Presentation Mode does. Swipe to the next. Tap and the bars go.</p>
-      <p><strong>Work</strong> is the whole canvas. In Illustrator files, that's every artboard where it sits, with the art out on the pasteboard between them.</p>
+<section class="desk" aria-label="Present and Work">
+  <div class="stick">
+    <div class="world">
+      <div class="board"><span class="tag" aria-hidden="true">Artboard 1</span><div class="edge"></div>
+        <picture><source type="image/avif" srcset="assets/img/solar-720.avif 720w, assets/img/solar-1260.avif 1260w" sizes="(max-width: 760px) 92vw, 640px">
+        <img src="assets/img/solar.webp" width="1260" height="1980" loading="lazy" decoding="async" alt="Solar System, an orange poster of the planets on their orbits."></picture></div>
+      <svg class="loose" viewBox="300 350 2100 1400" aria-hidden="true"><path d="{{SOLAR:solar1}}"/><path d="{{SOLAR:solar2}}"/><path d="{{SOLAR:s}}"/><path d="{{SOLAR:blackhole}}"/></svg>
     </div>
-    <div class="figure"><div class="phone whole"><img src="assets/shot-present.png" alt="Present: one artboard filling the screen on black." width="1320" height="2868" loading="lazy"></div></div>
+    <div class="words present"><h2>Present</h2><p>One artboard at a time, on black. Swipe to the next one.</p></div>
+    <div class="words work"><h2>Work</h2><p>In Illustrator files, the art you left on the pasteboard is still there.</p></div>
+    <div class="greys" role="group" aria-label="Canvas grey">
+      <button type="button" data-grey="#323232" aria-label="Darkest" aria-pressed="false"></button><button type="button" data-grey="#535353" aria-label="Dark" aria-pressed="true"></button><button type="button" data-grey="#b8b8b8" aria-label="Light" aria-pressed="false"></button><button type="button" data-grey="#f0f0f0" aria-label="Lightest" aria-pressed="false"></button>
+    </div>
+    <div class="switch" role="group" aria-label="View"><button type="button" data-to="present" aria-pressed="true">Present</button><button type="button" data-to="work" aria-pressed="false">Work</button></div>
   </div>
 </section>
 
-<section class="band" id="export">
-  <div class="in split">
-    <div class="text">
-      <h2>Pick up any piece. Send it on.</h2>
-      <p>In Illustrator files, press and hold a logo to pick it up, or hold and drag across several. In any file, export a whole page or an area you draw.</p>
-      <p>Export PNG, JPEG, HEIC, TIFF, SVG or PDF at 1x to 4x, with JPEG, TIFF and PDF in CMYK for print. Save pictures straight to Photos, or AirDrop and share any export.</p>
+<section class="pick" aria-labelledby="h-pick">
+  <div class="tell">
+    <h2 id="h-pick">Take one piece.</h2>
+    <p>In Illustrator files, press and hold a shape to pick it up. In any file, export a page or an area you draw.</p>
+    <div class="opts" role="radiogroup" aria-label="Format">
+      <label><input type="radio" name="f" value="svg" checked><span>SVG</span></label><label><input type="radio" name="f" value="pdf"><span>PDF</span></label><label><input type="radio" name="f" value="png"><span>PNG</span></label><label><input type="radio" name="f" value="jpeg"><span>JPEG</span></label><label><input type="radio" name="f" value="heic"><span>HEIC</span></label><label><input type="radio" name="f" value="tiff"><span>TIFF</span></label>
     </div>
-    <div class="figure"><div class="phone whole"><img src="assets/shot-export.png" alt="A shape picked up in Work, with the export options open." width="1320" height="2868" loading="lazy"></div></div>
+    <div class="opts sizes" role="radiogroup" aria-label="Size">
+      <label><input type="radio" name="s" value="1"><span>1x</span></label><label><input type="radio" name="s" value="2" checked><span>2x</span></label><label><input type="radio" name="s" value="3"><span>3x</span></label><label><input type="radio" name="s" value="4"><span>4x</span></label>
+    </div>
+    <p class="fact" aria-live="polite">Paths, ready to edit.</p>
+  </div>
+  <div class="bench">
+    <svg id="held" viewBox="0 0 700 640" role="img" aria-label="The piece you picked up, with a handle at each corner."><use href="#p3" transform="translate(350 320) scale(1.15) translate(-538.4 -291.6)" fill="#222"/></svg>
+    <canvas id="loupe" width="440" height="440" aria-hidden="true"></canvas>
   </div>
 </section>
 
-<section class="band" id="made">
-  <div class="in">
-    <h2>Made for the details.</h2>
-    <div class="grid3">
-      <div><h3>Sharp as you zoom</h3><p>Vector art stays vector. Zoom in on a hairline and it stays a hairline.</p></div>
-      <div><h3>Cool in the hand</h3><p>Frisket only draws what's on screen, and only when it changes, so your phone stays cool while you look.</p></div>
-      <div><h3>Your fonts</h3><p>Illustrator files carry their own type. When text off an artboard needs a font you don't have, Frisket names it, and you can add your own.</p></div>
-      <div><h3>Illustrator's greys</h3><p>The same four pasteboard greys, so the work sits on the canvas you designed it on.</p></div>
-      <div><h3>Your colour</h3><p>Black and white to start. With Unlimited, pick the app's colour. The seven preset colours change the icon too.</p></div>
-      <div><h3>Built for iPhone</h3><p>Liquid Glass throughout, VoiceOver labels, and the foldable iPhone, open or closed.</p></div>
-    </div>
+<section class="own" aria-labelledby="h-own">
+  <h2 id="h-own">Frisket never uploads your files.</h2>
+  <div class="cols">
+    <p>No account. No server. No tracking. Your files leave the app when you export or share them, or in your device’s own backup.</p>
+    <p>This site sets no cookies and loads nothing from anywhere else. <a href="privacy">Privacy Policy</a></p>
   </div>
 </section>
 
-<section class="private">
-  <div class="band"><div class="in split">
-    <div class="text">
-      <h2>Frisket never uploads your files.</h2>
-      <p>There's no account and no server. Frisket collects no data: no analytics, no ads, no tracking. Your files go somewhere only when you send them.</p>
-      <p><a href="privacy">Read the privacy policy</a></p>
+<section class="plan" aria-labelledby="h-plan">
+  <h2 id="h-plan">Free to start.</h2>
+  <div class="meter">
+    <div class="bank" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="tally" aria-live="polite">Five opens left</p>
+    <div class="acts">
+      <button type="button" data-spend="1">Open an AI or PDF</button>
+      <button type="button" data-spend="2">Open a PSD, INDD or EPS</button>
+      <button type="button" data-spend="-1">Wait an hour</button>
     </div>
-    <div class="figure" aria-hidden="true">
-      <svg class="mark" viewBox="200 200 674 624" style="width:min(320px,70vw);color:#fff"><g transform="translate(64 -64)"><path class="piece" d="M250 774 C 250 460 460 250 774 250 C 774 564 564 774 250 774 Z"/></g><path class="cut" d="M250 774 C 250 460 460 250 774 250 C 774 564 564 774 250 774 Z"/><rect class="tip" x="226" y="750" width="48" height="48"/><rect class="tip" x="750" y="226" width="48" height="48"/></svg>
-    </div>
-  </div></div>
+  </div>
+  <dl>
+    <div><dt>Free</dt><dd>Five opens, and one comes back every hour. PSD, INDD and EPS files use two. Opening the same file again within ten minutes is free.</dd></div>
+    <div><dt>Unlimited</dt><dd>Open any supported file as often as you like, and pick the app’s color. Monthly or yearly.</dd></div>
+    <div><dt>Starred Opens</dt><dd>A pack of extra opens for when the free ones run out. They stay on the device you bought them on.</dd></div>
+  </dl>
+  <p class="fine">Prices are shown in the app. Subscriptions renew until you cancel. <a href="terms#paying">Terms of Use</a></p>
 </section>
 
-<section class="band" id="pricing">
-  <div class="in">
-    <h2>Free to start.</h2>
-    <div class="text"><p>Five free opens, and one more comes back every hour. Photoshop, InDesign and EPS files take two. Opening the same file again within ten minutes is free.</p></div>
-    <div class="plans">
-      <div class="plan main"><h3>Unlimited, yearly</h3><p class="price">$19.99</p><p class="per">a year</p><p>Open any supported file, as often as you like. Pick your colour.</p></div>
-      <div class="plan"><h3>Unlimited, monthly</h3><p class="price">$2.99</p><p class="per">a month</p><p>For a one-off job. Cancel any time.</p></div>
-      <div class="plan"><h3>Starred Opens</h3><p class="price">$0.99</p><p class="per">for 10, or $2.99 for 50</p><p>Extra opens for when the free ones can't cover a file. Kept on this iPhone.</p></div>
-    </div>
-    <p class="small">Prices in US dollars; the App Store shows the price where you are. Subscriptions renew automatically until you cancel in Settings. See the <a href="terms#paying">Terms of Use</a>.</p>
+<section class="end" aria-labelledby="h-end">
+  <svg class="leaf" viewBox="100 100 824 824" role="img" aria-label="Frisket’s leaf, cut out to show the Yosemite poster underneath.">
+    <defs><clipPath id="leafcut"><path d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/></clipPath></defs>
+    <g clip-path="url(#leafcut)"><image class="under-art" href="assets/img/yosemite.webp" x="212" y="212" width="600" height="600" preserveAspectRatio="xMidYMid slice"/></g>
+    <path class="off" d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/>
+    <path class="cut" d="M250 774C250 460 460 250 774 250C774 564 564 774 250 774Z"/>
+    <path class="tip" d="M236 760h28v28h-28zM760 236h28v28h-28z"/>
+  </svg>
+  <div class="bye">
+    <h2 id="h-end">Coming soon to the App Store.</h2>
+    <p>Questions? <a href="mailto:{{CONTACT}}">{{CONTACT}}</a></p>
   </div>
 </section>
+
 </main>
